@@ -271,7 +271,7 @@ describe("fetchRobots – options", () => {
     const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
     await fetchRobots("https://example.com");
     const headers = fetchMock.mock.calls[0]?.[1]?.headers as Record<string, string> | undefined;
-    expect(headers?.["User-Agent"]).toBe("robots-txt-parser/1.0");
+    expect(headers?.["User-Agent"]).toBe("robotstxt-parser/3.0");
   });
 
   it("uses custom User-Agent when provided", async () => {

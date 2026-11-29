@@ -7,6 +7,6 @@ export const UNRESERVED_PATTERN = /^[A-Za-z0-9\-._~]$/;
 // never decoded from percent-encoding. Includes the robots.txt pattern operators `*` and `$`.
 export const RESERVED_PATTERN = /^[:/?#[\]@!$&'()*+,;=]$/;
 
-export const DEFAULT_USER_AGENT = "robots-txt-parser/1.0";
+export const DEFAULT_USER_AGENT = "robotstxt-parser/3.0";
 export const DEFAULT_MAX_REDIRECTS = 5;
 export const DEFAULT_TIMEOUT_MS = 10_000;

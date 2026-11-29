@@ -1,4 +1,4 @@
-# robots-txt-parser
+# robotstxt-parser
 
 RFC 9309 compliant robots.txt parser and fetcher for Node.js 26+.  
 Zero runtime dependencies. ESM only. Full TypeScript types included.
@@ -8,14 +8,22 @@ Supports the core RFC 9309 standard plus common extensions: `Sitemap`, `LLMS`, a
 
 ## Installation
 
+This package is not on npm. Install it from GitHub, pinned to a release tag:
+
 ```sh
-npm install github:SteveVaneeckhout/robotstxt-parser
+npm install "github:SteveVaneeckhout/robotstxt-parser#semver:^3.0.0"
+```
+
+npm 12 and newer refuse git dependencies by default. Allow the ones listed in your project's own `package.json` with this line in the project's `.npmrc`:
+
+```ini
+allow-git=root
 ```
 
 ## Quick start
 
 ```ts
-import { parse, fetchRobots } from "robots-txt-parser";
+import { parse, fetchRobots } from "robotstxt-parser";
 
 // Parse a string directly
 const robots = parse(`
@@ -66,13 +74,13 @@ everything. `meta.httpStatus` tells the two apart.
 
 **`FetchOptions`**
 
-| Option         | Type          | Default                   | Description                                                                         |
-| -------------- | ------------- | ------------------------- | ----------------------------------------------------------------------------------- |
-| `userAgent`    | `string`      | `'robots-txt-parser/1.0'` | `User-Agent` header sent with the request                                           |
-| `maxRedirects` | `number`      | `5`                       | Maximum redirects to follow (0 disables)                                            |
-| `timeoutMs`    | `number`      | `10000`                   | Request timeout in milliseconds                                                     |
-| `maxSizeBytes` | `number`      | `500 * 1024`              | Response body cap in bytes                                                          |
-| `signal`       | `AbortSignal` | —                         | Cancels the request (combined with `timeoutMs`); rejects with the signal's `reason` |
+| Option         | Type          | Default                  | Description                                                                         |
+| -------------- | ------------- | ------------------------ | ----------------------------------------------------------------------------------- |
+| `userAgent`    | `string`      | `'robotstxt-parser/3.0'` | `User-Agent` header sent with the request                                           |
+| `maxRedirects` | `number`      | `5`                      | Maximum redirects to follow (0 disables)                                            |
+| `timeoutMs`    | `number`      | `10000`                  | Request timeout in milliseconds                                                     |
+| `maxSizeBytes` | `number`      | `500 * 1024`             | Response body cap in bytes                                                          |
+| `signal`       | `AbortSignal` | —                        | Cancels the request (combined with `timeoutMs`); rejects with the signal's `reason` |
 
 ---
 
@@ -126,7 +134,7 @@ The raw parsed groups, each containing `userAgents: string[]` and `rules: Rule[]
 
 #### `isPermissive: boolean`
 
-`true` when the server returned a 4xx response (all paths are allowed).
+`true` when the server returned a 4xx response, or a redirect chain that could not be followed to the end (all paths are allowed).
 
 #### `isRestrictive: boolean`
 
@@ -169,7 +177,7 @@ Allow:    /example/page/
 Disallow: /example/page/blocked.gif
 ```
 
-`/example/page/blocked.gif` → **disallowed** because `Disallow: /example/page/blocked.gif` (28 bytes) beats `Allow: /example/page/` (14 bytes).
+`/example/page/blocked.gif` → **disallowed** because `Disallow: /example/page/blocked.gif` (25 bytes) beats `Allow: /example/page/` (14 bytes).
 
 ---
 
